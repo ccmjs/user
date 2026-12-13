@@ -1,5 +1,2 @@
-/** Demo with CCM account registration and password sign-in. */
-export const demo = {
-  url: "https://kless.inf.h-brs.de/api/",
-  registration: true,
-};
+export const demo={url:"https://kless.inf.h-brs.de/api/",registration:!0};
+//# sourceMappingURL=https://cdn.jsdelivr.net/gh/ccmjs/user@v1.3.0/resources/configs.mjs.map
