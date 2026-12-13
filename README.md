@@ -18,13 +18,13 @@ The default setup requires a CCM server at `http://localhost:8080`.
 
 ```html
 <script
-    src="https://cdn.jsdelivr.net/gh/ccmjs/user@v1.2.0/libs/framework/ccm-29.1.0.min.js"
+    src="https://cdn.jsdelivr.net/gh/ccmjs/user@v1.3.0/libs/framework/ccm-29.1.0.min.js"
     integrity="sha384-+Ra3mH+gwP++yhMqYTOSnzIpDlhdMQINbkbEI8POBy4y7CYFng/c+KxtSJXiLsJA"
     crossorigin="anonymous"
 ></script>
 <script type="module">
   const user = await ccm.start(
-      "https://cdn.jsdelivr.net/gh/ccmjs/user@v1.2.0/ccm.user-1.2.0.min.mjs#sha384-N32UlGOG7Y4YaHbgnuRMpia9fzSqdJV+TpuuX2nmUEKZT8nYYAGTg30rMi/wjHpJ",
+      "https://cdn.jsdelivr.net/gh/ccmjs/user@v1.3.0/ccm.user-1.3.0.min.mjs#sha384-j2pxYjMW3gG4pPImKmrog9W6ECq7tSLfZCqYLUlLcwa5wv6UPwBqALlNyIzMQBLH",
       {},
       document.body
   );
@@ -167,6 +167,9 @@ Views read metadata through `getState()` and GUI state through `app.gui`. Persis
 concern.
 The token, pending authentication promise and request version counter also remain
 private. Read the token through `getToken()`.
+
+The account button and dialogs follow the system color scheme automatically
+via `prefers-color-scheme`. No additional configuration is needed.
 
 Responsive component styles use container queries instead of viewport-based media
 queries. The modal content defines the `dialog` inline-size container.

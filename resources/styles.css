@@ -1,6 +1,74 @@
 .root {
   --account-control-height: 44px;
-  color: #163544;
+  color-scheme: light;
+  --ink: #163544;
+  --muted: #485c65;
+  --paper: #fff;
+  --field: #fff;
+  --line: #ccdce0;
+  --outline: #a7bdc5;
+  --field-line: #819aa4;
+  --hover-line: #397b93;
+  --divider: #d9e5e7;
+  --hover: #f3faff;
+  --pressed: #e3f3fb;
+  --accent: #006b9b;
+  --accent-hover: #00557b;
+  --link: #00648f;
+  --on-accent: #fff;
+  --profile: #f0f7f2;
+  --profile-label: #3f6054;
+  --avatar: #dcece2;
+  --avatar-ink: #28523f;
+  --warning: #fff8e8;
+  --error: #982f27;
+  --danger: #a12a2a;
+  --danger-hover: #802020;
+  --on-danger: #fff;
+  --header-shadow: #173c4814;
+  --dialog-edge: #d3e0e2;
+  --dialog-shadow: #16354438;
+  --backdrop: #16354480;
+  --close-hover: #edf5f8;
+  --link-hover: #edf7fc;
+  --delete-hover: #9d2525;
+
+  @media (prefers-color-scheme: dark) {
+    color-scheme: dark;
+    --ink: #edf4f6;
+    --muted: #bacbd2;
+    --paper: #1a2a33;
+    --field: #101820;
+    --line: #50636d;
+    --field-line: #748d99;
+    --hover: #203b4b;
+    --pressed: #2b5066;
+    --accent: #76cfff;
+    --accent-hover: #a4dfff;
+    --on-accent: #1a2a33;
+    --profile: #19362f;
+    --profile-label: #b1d6c6;
+    --avatar: #254b3e;
+    --avatar-ink: #87dfa2;
+    --warning: #403522;
+    --error: #ffaaaa;
+    --danger-hover: #ffc4c4;
+    --on-danger: #32191c;
+    --header-shadow: #07101655;
+    --dialog-edge: #101820;
+    --dialog-shadow: #07101688;
+    --backdrop: #071016b3;
+    --outline: var(--line);
+    --divider: var(--line);
+    --hover-line: var(--accent);
+    --link: var(--accent);
+    --close-hover: var(--hover);
+    --link-hover: var(--hover);
+    --delete-hover: var(--error);
+    --danger: var(--error);
+  }
+
+  color: var(--ink);
   font: 1rem/1.5 system-ui, sans-serif;
 
   &, * {
@@ -34,7 +102,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid #006b9b;
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
 
@@ -58,23 +126,23 @@
     min-block-size: var(--account-control-height);
     max-inline-size: 100%;
     vertical-align: middle;
-    background: #fff;
+    background: var(--paper);
     color: inherit;
     font: .9375rem/1.4 system-ui, sans-serif;
-    outline: 1px solid #a7bdc5;
+    outline: 1px solid var(--outline);
     outline-offset: -1px;
     border-radius: .625rem;
-    box-shadow: 0 2px 0 #173c4814;
+    box-shadow: 0 2px 0 var(--header-shadow);
 
-    &:hover { outline-color: #397b93; }
+    &:hover { outline-color: var(--hover-line); }
 
     button {
       color: inherit;
       background: transparent;
       border: 0;
 
-      &:hover:enabled { background: #f3faff; }
-      &:active:enabled { background: #e3f3fb; }
+      &:hover:enabled { background: var(--hover); }
+      &:active:enabled { background: var(--pressed); }
     }
   }
 
@@ -105,7 +173,7 @@
     inline-size: 2.375rem;
     margin-inline-end: .125rem;
     padding: .5rem;
-    border-inline-start: 1px solid #d9e5e7;
+    border-inline-start: 1px solid var(--divider);
     border-start-start-radius: 0;
     border-end-start-radius: 0;
     .icon { block-size: 1.125rem; inline-size: 1.125rem; }
@@ -127,7 +195,7 @@
       block-size: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background: white;
+      background: var(--paper);
     }
   }
 
@@ -139,15 +207,15 @@
     max-block-size: calc(100% - 2rem);
     overflow: auto;
     padding: 0;
-    border: 1px solid #ccdce0;
+    border: 1px solid var(--line);
     border-radius: 1rem;
     color: inherit;
-    background: white;
+    background: var(--paper);
     font: inherit;
-    box-shadow: 0 .25rem 0 #d3e0e2, 0 1rem 3rem #16354438;
+    box-shadow: 0 .25rem 0 var(--dialog-edge), 0 1rem 3rem var(--dialog-shadow);
 
     &::backdrop {
-      background: #16354480;
+      background: var(--backdrop);
     }
   }
 
@@ -169,7 +237,7 @@
 
     > .avatar { inline-size: 4rem; block-size: 4rem; }
 
-    &:hover .picture-pencil { background: #00557b; }
+    &:hover .picture-pencil { background: var(--accent-hover); }
     &:disabled { cursor: wait; opacity: .6; }
   }
 
@@ -181,10 +249,10 @@
     place-items: center;
     inline-size: 1.5rem;
     block-size: 1.5rem;
-    border: 2px solid white;
+    border: 2px solid var(--paper);
     border-radius: 50%;
-    background: #006b9b;
-    color: white;
+    background: var(--accent);
+    color: var(--on-accent);
     font-size: 1rem;
   }
 
@@ -192,7 +260,7 @@
     padding: .25rem;
     border: 0;
     background: transparent;
-    color: #3f6054;
+    color: var(--profile-label);
     font: inherit;
     font-size: .8rem;
     cursor: pointer;
@@ -221,7 +289,7 @@
     align-items: center;
     gap: .75rem;
     margin-block: 1.25rem;
-    color: #485c65;
+    color: var(--muted);
 
     &:has(+ .auth-providers:empty) {
       display: none;
@@ -230,7 +298,7 @@
     &::before, &::after {
       content: "";
       flex: 1;
-      border-block-start: 1px solid #ccdce0;
+      border-block-start: 1px solid var(--line);
     }
   }
 
@@ -276,11 +344,11 @@
     flex: none;
     min-inline-size: 2.5rem;
     min-block-size: 2.5rem;
-    color: #485c65;
+    color: var(--muted);
     background: transparent;
 
     &:hover {
-      background: #edf5f8;
+      background: var(--close-hover);
     }
   }
 
@@ -302,10 +370,10 @@
     inline-size: 100%;
     margin-block-start: .35rem;
     padding: .7rem;
-    border: 1px solid #819aa4;
+    border: 1px solid var(--field-line);
     border-radius: .5rem;
     color: inherit;
-    background: white;
+    background: var(--field);
     font: inherit;
     font-weight: 400;
   }
@@ -314,11 +382,11 @@
     inline-size: 100%;
     min-block-size: var(--account-control-height);
     padding-block: .5rem;
-    background: #006b9b;
-    color: white;
+    background: var(--accent);
+    color: var(--on-accent);
 
     &:hover {
-      background: #00557b;
+      background: var(--accent-hover);
     }
   }
 
@@ -326,11 +394,11 @@
     inline-size: 100%;
     margin-block-start: .6rem;
     background: transparent;
-    color: #00648f;
+    color: var(--link);
     font-size: .9rem;
 
     &:hover {
-      background: #edf7fc;
+      background: var(--link-hover);
     }
   }
 
@@ -343,7 +411,7 @@
     padding: 1rem;
     border-inline-start: .25rem solid #26984b;
     border-radius: .5rem;
-    background: #f0f7f2;
+    background: var(--profile);
 
     > .avatar {
       justify-self: center;
@@ -356,8 +424,8 @@
       block-size: 4rem;
       padding: .55rem;
       border-radius: 50%;
-      color: #28523f;
-      background: #dcece2;
+      color: var(--avatar-ink);
+      background: var(--avatar);
     }
   }
 
@@ -369,7 +437,7 @@
   }
 
   dt {
-    color: #3f6054;
+    color: var(--profile-label);
     font-size: .85rem;
   }
 
@@ -384,19 +452,19 @@
 
   .account-actions {
     margin-block-start: 1.25rem;
-    border-block-start: 1px solid #ccdce0;
+    border-block-start: 1px solid var(--line);
     padding-block-start: .65rem;
     text-align: center;
   }
 
   .delete-link {
-    color: #485c65;
+    color: var(--muted);
     font-size: .85rem;
     font-weight: 400;
     background: transparent;
 
     &:hover {
-      color: #9d2525;
+      color: var(--delete-hover);
       text-decoration: underline;
     }
   }
@@ -406,7 +474,7 @@
     padding: .75rem 1rem;
     border-inline-start: .25rem solid #ffc857;
     border-radius: .25rem;
-    background: #fff8e8;
+    background: var(--warning);
   }
 
   .actions {
@@ -420,19 +488,19 @@
   }
 
   .secondary {
-    border-color: #a7bdc5;
-    background: white;
+    border-color: var(--outline);
+    background: var(--paper);
     color: inherit;
 
-    &:hover { background: #f3faff; }
+    &:hover { background: var(--hover); }
   }
 
   .danger {
-    color: white;
-    background: #a12a2a;
+    color: var(--on-danger);
+    background: var(--danger);
 
     &:hover {
-      background: #802020;
+      background: var(--danger-hover);
     }
   }
 
@@ -440,9 +508,9 @@
     margin: 0 0 1rem;
     padding-inline-start: .625rem;
     border-inline-start: 3px solid #ffc857;
-    color: #485c65;
+    color: var(--muted);
 
-    &[role="alert"] { color: #982f27; }
+    &[role="alert"] { color: var(--error); }
 
     &:empty {
       display: none;

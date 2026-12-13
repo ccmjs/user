@@ -2,7 +2,11 @@
 
 Notable changes to the ccmjs User component are documented here, newest first.
 
-## Unreleased
+## 1.3.0
+
+### Added
+
+- The account button and dialogs now follow the system light or dark color scheme.
 
 ### Changed
 

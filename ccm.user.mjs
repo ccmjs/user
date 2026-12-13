@@ -4,7 +4,7 @@
  * @author André Kless <andre.kless@web.de>
  * @copyright 2026 André Kless
  * @license MIT
- * @version 1.2.0
+ * @version 1.3.0
  */
 export const component = {
   name: "user",
